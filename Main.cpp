@@ -232,7 +232,7 @@ void Flight::displayFlight(bool showUnavailable) const
 //Check if flight if full 
 bool Flight::isFull() const
 {
-	return availableSeats.size() >= capacity;
+	return availableSeats.empty();
 }
 
 // Booking Class
