@@ -14,6 +14,8 @@ private:
 	string flightTime;
 	string origin;
 	string destination;
+	string date;
+	string price;
 	int capacity;
 	vector<string> availableSeats;
 	vector<string> unavailableSeats;
@@ -21,18 +23,22 @@ private:
 public:
 	//Constructors
 	Flight();
-	Flight(string time, string from, string to, int cap);
+	Flight(string time, string from, string to, string day, string money, int cap);
 
 	//Setter
 	void setFlightTime(string time);
 	void setOrigin(string from);
 	void setDestination(string to);
+	void setDate(string day);
+	void setPrice(string money);
 	void setCapacity(int cap);
 
 	//Getters
 	string getFlightTime() const;
 	string getOrigin() const;
 	string getDestination() const;
+	string getDate() const;
+	string getPrice() const;
 	int getCapacity() const;
 	vector<string> getAvailableSeats() const;
 
@@ -57,16 +63,20 @@ Flight::Flight()
 	flightTime = "10:00 AM";
 	origin = "SouthField, U.S.A.";
 	destination = "Paris, France";
+	date = "00/00/00";
+	price = "0";
 	capacity = 200;
 	initializeSeats();
 }
 
 //Constructor w/parameters
-Flight::Flight(string time, string from, string to, int cap)
+Flight::Flight(string time, string from, string to, string day, string money, int cap)
 {
 	flightTime = time;
 	origin = from;
 	destination = to;
+	date = day;
+	price = money;
 	capacity = cap;
 
 	initializeSeats();
@@ -88,6 +98,16 @@ void Flight::setDestination(string to)
 	destination = to;
 }
 
+void Flight::setDate(string day)
+{
+	date = day;
+}
+
+void Flight::setPrice(string money)
+{
+	price = money;
+}
+
 void Flight::setCapacity(int cap)
 {
 	capacity = cap;
@@ -107,6 +127,16 @@ string Flight::getOrigin() const
 string Flight::getDestination() const
 {
 	return destination;
+}
+
+string Flight::getDate() const
+{
+	return date;
+}
+
+string Flight::getPrice() const
+{
+	return price;
 }
 
 int Flight::getCapacity() const
@@ -205,6 +235,8 @@ void Flight::displayFlight(bool showUnavailable) const
 	cout << "Origin: " << origin << endl;
 	cout << "Destination: " << destination << endl;
 	cout << "Flight time: " << flightTime << endl;
+	cout << "Date: " << date << endl;
+	cout << "Price: $" << price << endl;
 	cout << "Capacity: " << capacity << endl;
 
 	displayAvailableSeats();
@@ -243,22 +275,28 @@ private:
 	string mFlightTime;
 	string mOrigin;
 	string mDestination;
+	string mDate;
+	string mPrice;
 	string mSeat;
 	string mPassengerName;
 
 public:
 	Booking();
-	Booking(string aFlightTime, string aOrigin, string aDestination, string aSeat, string aPassengerName);
+	Booking(string aFlightTime, string aOrigin, string aDestination, string aDate, string aPrice, string aSeat, string aPassengerName);
 
 	void SetOrigin(string aOrigin);
 	void SetDestination(string aDestination);
 	void SetFlightTime(string aFlightTime);
+	void SetDate(string aDate);
+	void SetPrice(string aPrice);
 	void SetSeat(string aSeat);
 	void SetPassenger(string aPassengerName);
 
 	string GetOrigin();
 	string GetDestination();
 	string GetFlightTime();
+	string GetDate();
+	string GetPrice();
 	string GetSeat();
 	string GetPassengerName();
 
@@ -273,15 +311,19 @@ Booking::Booking()
 	mFlightTime = "10:00 AM";
 	mOrigin = "SouthField, U.S.A.";
 	mDestination = "Paris, France";
+	mDate = "00/00/00";
+	mPrice = "0";
 	mSeat = "A1";
 	mPassengerName = "Name";
 }
 
-Booking::Booking(string aFlightTime, string aOrigin, string aDestination, string aSeat, string aPassengerName)
+Booking::Booking(string aFlightTime, string aOrigin, string aDestination, string aDate, string aPrice, string aSeat, string aPassengerName)
 {
 	mFlightTime = aFlightTime;
 	mOrigin = aOrigin;
 	mDestination = aDestination;
+	mDate = aDate;
+	mPrice = aPrice;
 	mSeat = aSeat;
 	mPassengerName = aPassengerName;
 }
@@ -300,6 +342,16 @@ void Booking::SetDestination(string aDestination)
 void Booking::SetFlightTime(string aFlightTime)
 {
 	mFlightTime = aFlightTime;
+}
+
+void Booking::SetDate(string aDate)
+{
+	mDate = aDate;
+}
+
+void Booking::SetPrice(string aPrice)
+{
+	mPrice = aPrice;
 }
 
 void Booking::SetSeat(string aSeat)
@@ -328,6 +380,16 @@ string Booking::GetFlightTime()
 	return mFlightTime;
 }
 
+string Booking::GetDate()
+{
+	return mDate;
+}
+
+string Booking::GetPrice()
+{
+	return mPrice;
+}
+
 string Booking::GetSeat()
 {
 	return mSeat;
@@ -346,6 +408,8 @@ void Booking::Display()
 	cout << "Origin: " << mOrigin << endl;
 	cout << "Destination: " << mDestination << endl;
 	cout << "Flight Time: " << mFlightTime << endl;
+	cout << "Date: " << mDate << endl;
+	cout << "Price: $" << mPrice << endl;
 	cout << "Seat: " << mSeat << endl;
 }
 
@@ -376,11 +440,11 @@ int main()
 	vector <Flight> flights;
 	vector <Booking> bookings;
 
-	flights.push_back(Flight("5:40 AM","New York City, U.S.A.","Paris, France", 150));
-	flights.push_back(Flight("6:30 PM", "SouthField, U.S.A.", "Seoul, South Korea", 170));
-	flights.push_back(Flight("10:55 PM", "New Orleans, U.S.A.", "Sydney, Australia", 200));
+	flights.push_back(Flight("5:40 AM", "New York City, U.S.A.", "Paris, France", "12/14/2026", "400", 150));
+	flights.push_back(Flight("6:30 PM", "SouthField, U.S.A.", "Seoul, South Korea", "12/22/2026", "500", 170));
+	flights.push_back(Flight("10:55 PM", "New Orleans, U.S.A.", "Sydney, Australia", "12/29/2026", "300", 200));
 
-		int choice = 0;
+	int choice = 0;
 	bool running = true;
 
 	while (running) {
@@ -388,7 +452,7 @@ int main()
 
 		if (!(cin >> choice)) {
 			cout << "\nInvalid input! Please enter a number through 1-5.\n";
-				ClearInput();
+			ClearInput();
 			continue;
 		}
 
@@ -397,14 +461,14 @@ int main()
 			cout << "\n---Available Flights---\n";
 			for (size_t i = 0; i < flights.size(); i++) {
 				cout << "\nFlight #" << (i + 1);
-				flights[i].displayFlight(true); 
+				flights[i].displayFlight(true);
 			}
 			break;
 		}
 		case 2: {
 			cout << "\n---Book A Seat---\n";
 			for (size_t i = 0; i < flights.size(); i++) {
-				cout << i + 1 << ".Flight Time: " << flights[i].getFlightTime() << endl;
+				cout << i + 1 << ".Origin: " << flights[i].getOrigin() << " |Destination: " << flights[i].getDestination() << " |Flight Time: " << flights[i].getFlightTime() << " |Date: " << flights[i].getDate() << " |Price: $" << flights[i].getPrice() << endl;
 			}
 			cout << "Select a flight number (1-" << flights.size() << "): ";
 			int flightIndex;
@@ -417,23 +481,23 @@ int main()
 
 			Flight& selectedFlight = flights[flightIndex];
 
-			selectedFlight.displayAvailableSeats(); 
-				cout << "Enter Seat Code (e.g., A1): ";
+			selectedFlight.displayAvailableSeats();
+			cout << "Enter Seat Code (e.g., A1): ";
 			string seatCode;
 			cin >> seatCode;
 
-			if (!(selectedFlight.isSeatAvailable(seatCode))){
+			if (!(selectedFlight.isSeatAvailable(seatCode))) {
 				cout << "Error: Seat " << seatCode << " is not available.\n";
-					break;
+				break;
 			}
 			cout << "Enter Passenger Name: ";
-				ClearInput();
-				string PassengerName;
-				getline(cin, PassengerName);
+			ClearInput();
+			string PassengerName;
+			getline(cin, PassengerName);
 
-				selectedFlight.makeSeatUnavailable(seatCode); 
-				Booking newBooking(selectedFlight.getFlightTime(),selectedFlight.getOrigin(),selectedFlight.getDestination(), seatCode, PassengerName);
-				bookings.push_back(newBooking);
+			selectedFlight.makeSeatUnavailable(seatCode);
+			Booking newBooking(selectedFlight.getFlightTime(), selectedFlight.getOrigin(), selectedFlight.getDestination(), selectedFlight.getDate(), selectedFlight.getPrice(), seatCode, PassengerName);
+			bookings.push_back(newBooking);
 
 			cout << "\nSuccess! Flight booked for " << PassengerName << ".\n";
 			break;
@@ -461,7 +525,7 @@ int main()
 			for (size_t i = 0; i < bookings.size(); i++) {
 				cout << i + 1 << ". " << bookings[i].GetPassengerName()
 					<< " | Flight: " << bookings[i].GetFlightTime()
-					<< " | Seat: " << bookings[i].GetSeat() << endl; 
+					<< " | Seat: " << bookings[i].GetSeat() << endl;
 			}
 			cout << "Select booking number to cancel: ";
 			int CancelIndex;
@@ -476,7 +540,7 @@ int main()
 			for (size_t i = 0; i < flights.size(); i++) {
 				if (flights[i].getFlightTime() == cancelledBooking.GetFlightTime()) {
 					flights[i].makeSeatAvailable(cancelledBooking.GetSeat());
-						break;
+					break;
 				}
 			}
 			bookings.erase(bookings.begin() + CancelIndex);
